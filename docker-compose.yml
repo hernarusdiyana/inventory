@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: rusdi
+      POSTGRES_PASSWORD: User123
+      POSTGRES_DB: warevent_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgreql/data
+    healthcheck:
+      test: ["CMD_SHWLL", "pg_isready -U rusdi -d warevent_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      # start_period: 30s
+
+volumes:
+ postgres_data
